@@ -1,0 +1,8 @@
+main { display: grid; justify-items: center; gap: 24px; padding: 48px; }
+.record {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  animation: spin 4s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

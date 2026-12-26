@@ -17,9 +17,6 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false;
-    setSong(null);
-    setPlaying(false);
-    setError(null);
 
     fetch(
       `https://itunes.apple.com/search?term=${encodeURIComponent(songs[index])}&entity=song&limit=1`
@@ -52,7 +49,12 @@ export default function App() {
     }
   };
 
-  const next = () => setIndex((prev) => (prev + 1) % songs.length);
+  const next = () => {
+    setSong(null);
+    setPlaying(false);
+    setError(null);
+    setIndex((prev) => (prev + 1) % songs.length);
+  };
 
   return (
     <main>
